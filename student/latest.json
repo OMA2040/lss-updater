@@ -1,11 +1,11 @@
 {
-  "version": "1.0.19",
-  "notes": "يوجد تحديث جديد — الإصدار 1.0.19: إصلاحات شاملة وتحديثات أمنية",
-  "pub_date": "2026-12-11T20:17:12Z",
+  "version": "1.0.20",
+  "notes": "يوجد تحديث جديد — الإصدار 1.0.20: إصلاح عاجل لانهيار تطبيق المعلم عند التشغيل",
+  "pub_date": "2026-12-11T20:45:34.012Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWdFMXpFakI3UmdBOFN4Mk9oYk9qdVdHdkVMYVVEU3lQTld6YVdzTG5qc2lLeU9vSXdCMnZaVDRSZUpZVmNlRlEybkpYd1ZGM2l6RkVFUEtwaDdMRmdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDE5NzgwCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjE5X3g2NC1zZXR1cC5leGUKVHV6aEovQTFyaWNubnNBeHlqVHZjak5EOVk5eTVIMmRUNWx4WkRZd0JHVkJqVlJDdm5tbGp1K0x3b0JRTTZlaW1GbkRZVzFBeUt2V2gvRS9XSVpKREE9PQo=",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.19/LSS.Student_1.0.19_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWd2SDVpTnpPTWRWcERwVVRwV01wZnBncDd4TFkxY0ltZUpZOURmeC9pbXgvTDcrbk1tb2FTWmlDN0dTNmsrSzlSMnQwVCt4ajlhT0NScFd0c0FJNWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDIxNzQzCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjIwX3g2NC1zZXR1cC5leGUKZSszYkNTWml0N2crN3ZWNVcvanZWdHhxZWViSXZrYTZkdG5vaCtYM0NtaytGZmlqdVBxZStaSWFJME4relZKSGh4YjhLcGFrcjdwMEducXA1blRoQnc9PQo=",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.20/LSS.Student_1.0.20_x64-setup.exe"
     }
   }
 }
