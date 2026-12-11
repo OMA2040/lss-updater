@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.18",
-    "notes":  "يوجد تحديث جديد",
-    "pub_date":  "2026-08-29T13:42:44Z",
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWlNYkFkdDFVVG9RWWpHNlNqbUtpR3d0RU81K0duWFZhWnBnQzR1NVBvZGJIRTNJT2JGaGR5L0YwL0lqVDJBNCtNL0tXdWNIUzZSMkpMQ3dMWklVR3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg4MDEwODM0CWZpbGU6TFNTIFN0dWRlbnRfMS4wLjE4X3g2NC1zZXR1cC5leGUKUWordTkrMUx6UWdzRTI2OTBleTZhcVI4M01RRzBFMFErMHVpQzAvUmJxNEF5dkh0eWYzK0JRaTViU3U4ZGMxR0ZxM0R4aXhxMEhianJKTVRiRmRLQmc9PQo=",
-                                             "url":  "https://github.com/OMA2040/lss-updater/releases/download/v1.0.18/LSS.Student_1.0.18_x64-setup.exe"
-                                         }
-                  }
+  "version": "1.0.19",
+  "notes": "يوجد تحديث جديد — الإصدار 1.0.19: إصلاحات شاملة وتحديثات أمنية",
+  "pub_date": "2026-12-11T20:17:12Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWdFMXpFakI3UmdBOFN4Mk9oYk9qdVdHdkVMYVVEU3lQTld6YVdzTG5qc2lLeU9vSXdCMnZaVDRSZUpZVmNlRlEybkpYd1ZGM2l6RkVFUEtwaDdMRmdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDE5NzgwCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjE5X3g2NC1zZXR1cC5leGUKVHV6aEovQTFyaWNubnNBeHlqVHZjak5EOVk5eTVIMmRUNWx4WkRZd0JHVkJqVlJDdm5tbGp1K0x3b0JRTTZlaW1GbkRZVzFBeUt2V2gvRS9XSVpKREE9PQo=",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.19/LSS.Student_1.0.19_x64-setup.exe"
+    }
+  }
 }

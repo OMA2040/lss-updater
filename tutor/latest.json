@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.18",
-    "notes":  "يوجد تحديث جديد",
-    "pub_date":  "2026-08-29T13:42:44Z",
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWhQdHlLd3BEQnpIQnc2K2dhS3pxU29TK25KRHpBK29IU08rRG9iOWFwSnA3Y3NkUnhOTmhEOFVZcFQzZzdYRDZlcFlVbUdsMDJBdUJQWFpubFpOV0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg4MDEwNjcyCWZpbGU6TFNTIFR1dG9yXzEuMC4xOF94NjQtc2V0dXAuZXhlCjB6MkRCcEdBeFFHYmRwU1FRY09VVEZDZzdhMkhITHFDYTBkSGsrYmVRdjIyc1dKb2xwSjBXOTVPUC9TSENFUXphVG9zZFZZTnloYkRkak1YT2ZmS0FRPT0K",
-                                             "url":  "https://github.com/OMA2040/lss-updater/releases/download/v1.0.18/LSS.Tutor_1.0.18_x64-setup.exe"
-                                         }
-                  }
+  "version": "1.0.19",
+  "notes": "يوجد تحديث جديد — الإصدار 1.0.19: إصلاحات شاملة وتحديثات أمنية",
+  "pub_date": "2026-12-11T20:17:12Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcW00Mlg5QWg2Y2IzSGFGbm5RMzBqNnYycE40Yk9ZUjAvdEsxZkd1MXNkYlUxWDBob0VVL1ZJVWc5a2xFcVN6UTBwbTBadU5tMWg5OXkzUUt5RDhwU0FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDE5NjM4CWZpbGU6TFNTIFR1dG9yXzEuMC4xOV94NjQtc2V0dXAuZXhlCkxYN3grNlZSVkZvRnBTQ1RQRzhES0duK0VDNEhVTW9PM0xNOU1xUFZPdUNHbFg0V2JqVCtmbEplV05EcVZBTFI5Y1BvWHpxUWhDYXQzSzBIV1NvTEJBPT0K",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.19/LSS.Tutor_1.0.19_x64-setup.exe"
+    }
+  }
 }
