@@ -126,23 +126,17 @@
     .card-student .version { background: rgba(37, 99, 235, 0.1); }
     .btn-download { background: var(--accent); color: #fff; }
     .btn-download:hover { background: var(--accent-dark); }
-    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 56px 24px 0; }
-    .footer-inner {
-      max-width: 1120px; margin: 0 auto; display: grid;
-      grid-template-columns: 1fr; gap: 36px; padding-bottom: 44px;
-    }
-    .footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 12px; max-width: 300px; }
-    .footer-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
-    .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 3px 0; transition: color 0.15s; }
-    .footer-col a:hover { color: var(--ink); }
-    .footer-col .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; line-height: 1.8; }
-    .footer-bottom { border-top: 1px solid var(--line); padding: 18px 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 28px 24px 0; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding-bottom: 22px; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-brand .brand img { width: 30px; height: 30px; }
+    .footer-brand p { color: var(--muted); font-size: 0.9rem; }
+    .footer-bottom { border-top: 1px solid var(--line); padding: 12px 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
     .footer-bottom a { color: var(--muted); }
     .footer-bottom a:hover { color: var(--ink); }
     @media (max-width: 900px) {
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-      .footer-inner { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .site-nav a.nav-link { display: none; }
