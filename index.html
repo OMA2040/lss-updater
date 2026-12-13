@@ -3,139 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LSS - Learning Supervision System</title>
+  <title>LSS — نظام الإشراف على التعلّم</title>
+  <meta name="description" content="نظام LSS لإدارة الفصول والمختبرات الدراسية: مراقبة وبث شاشة واختبارات وتثبيت عن بُعد. تنزيل تطبيقَي المعلم والطالب لنظام Windows.">
+  <link rel="icon" href="assets/tutor-icon.svg" type="image/svg+xml">
   <style>
+    :root {
+      --bg: #f8f9fb; --surface: #ffffff; --ink: #171717; --muted: #6b7280;
+      --line: #e7e9ee; --blue: #4d6bfe; --blue-dark: #3b54d6;
+      --tutor: #059669; --tutor-dark: #036649;
+      --student: #2563eb; --student-dark: #1e3fae; --radius: 18px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      color: #e2e8f0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      font-family: "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 800px; text-align: center; }
-    .logo {
-      font-size: 4rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #10b981, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
+    ::selection { background: rgba(77, 107, 254, 0.18); }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    img { display: block; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .subtitle {
-      font-size: 1.1rem;
-      color: #94a3b8;
-      margin-bottom: 3rem;
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .cards { display: flex; gap: 1.5rem; margin-bottom: 3rem; flex-wrap: wrap; justify-content: center; }
-    .card {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 1rem;
-      padding: 2rem;
-      flex: 1;
-      min-width: 280px;
-      max-width: 380px;
-      text-align: right;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(16, 185, 129, 0.4); }
-    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-    .card h2 { font-size: 1.3rem; margin-bottom: 0.75rem; color: #f1f5f9; }
-    .card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.7; }
-    .card ul { list-style: none; margin-top: 0.75rem; text-align: right; }
-    .card li { font-size: 0.85rem; color: #cbd5e1; padding: 0.2rem 0; }
-    .card li::before { content: "✓ "; color: #10b981; font-weight: bold; }
-    .version {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-top: 0.5rem;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand .wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
+    .brand .tagline { font-size: 0.82rem; color: var(--muted); }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav a.nav-link { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    .site-nav a.nav-link:hover { color: var(--ink); }
     .btn {
-      display: inline-block;
-      margin-top: 1rem;
-      background: linear-gradient(135deg, #10b981, #0d9488);
-      color: #fff;
-      padding: 0.55rem 1.3rem;
-      border-radius: 0.75rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s, filter 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.6rem 1.4rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); text-decoration: none; }
-    footer {
-      margin-top: 2rem;
-      color: #475569;
-      font-size: 0.8rem;
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: #c9cedb; }
+    .btn-sm { padding: 0.45rem 1.1rem; font-size: 0.9rem; }
+    .hero {
+      background: linear-gradient(to bottom, var(--surface) 55%, var(--bg));
+      text-align: center; padding: 64px 24px 72px;
     }
-    footer a { color: #10b981; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .hero > * { animation: rise 0.7s ease both; }
+    .hero > *:nth-child(2) { animation-delay: 0.08s; }
+    .hero > *:nth-child(3) { animation-delay: 0.16s; }
+    .hero > *:nth-child(4) { animation-delay: 0.24s; }
+    .hero > *:nth-child(5) { animation-delay: 0.32s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-icons { display: flex; justify-content: center; gap: 18px; margin-bottom: 28px; }
+    .hero-icons img {
+      width: 88px; height: 88px; border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(23, 23, 23, 0.12);
+      animation: drift 5s ease-in-out infinite alternate;
+    }
+    .hero-icons img:last-child { animation-delay: 1.2s; }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    .announce-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 16px; font-size: 0.88rem; color: var(--muted);
+      text-decoration: none; margin-bottom: 26px; transition: border-color 0.15s, color 0.15s;
+    }
+    .announce-pill:hover { border-color: var(--blue); color: var(--ink); }
+    .announce-pill .new { color: var(--blue); font-weight: 700; }
+    .announce-pill .chev { color: var(--blue); font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.35; max-width: 760px; margin: 0 auto 16px; }
+    .hero .lead { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin: 0 auto 32px; line-height: 1.9; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .cta-row .btn { padding: 0.8rem 1.9rem; font-size: 1rem; }
+    .hero .micro { font-size: 0.85rem; color: var(--muted); }
+    section { padding: 64px 24px; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; text-align: center; margin-bottom: 10px; }
+    .section-lead { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 44px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 44px; }
+    .feature { display: flex; gap: 14px; align-items: flex-start; }
+    .feature .icon-box {
+      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+      background: #eef2ff; color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature .icon-box.tint-green { background: #e7f8f1; color: var(--tutor); }
+    .feature h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .feature p { font-size: 0.9rem; color: var(--muted); line-height: 1.85; }
+    #downloads { padding-top: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .card {
+      --accent: var(--blue); --accent-dark: var(--blue-dark);
+      background: var(--surface); border: 1px solid var(--line);
+      border-top: 3px solid var(--accent); border-radius: var(--radius);
+      padding: 30px 28px; display: flex; flex-direction: column;
+    }
+    .card-tutor { --accent: var(--tutor); --accent-dark: var(--tutor-dark); }
+    .card-student { --accent: var(--student); --accent-dark: var(--student-dark); }
+    .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .card-head img, .card-head .icon-placeholder { width: 56px; height: 56px; border-radius: 15px; flex: 0 0 auto; }
+    .card-head .icon-placeholder {
+      background: #eef2ff; color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card h3 { font-size: 1.2rem; font-weight: 800; }
+    .card .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .card ul { list-style: none; margin-bottom: 24px; }
+    .card li { font-size: 0.92rem; color: #374151; padding: 3px 0; }
+    .card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .version {
+      background: rgba(77, 107, 254, 0.09); color: var(--accent-dark);
+      padding: 3px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+    .card-tutor .version { background: rgba(5, 150, 105, 0.1); }
+    .card-student .version { background: rgba(37, 99, 235, 0.1); }
+    .btn-download { background: var(--accent); color: #fff; }
+    .btn-download:hover { background: var(--accent-dark); }
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 56px 24px 0; }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto; display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 44px;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 12px; max-width: 300px; }
+    .footer-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 3px 0; transition: color 0.15s; }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-col .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; line-height: 1.8; }
+    .footer-bottom { border-top: 1px solid var(--line); padding: 18px 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .footer-bottom a { color: var(--muted); }
+    .footer-bottom a:hover { color: var(--ink); }
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .site-nav a.nav-link { display: none; }
+      .brand .tagline { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 20px 56px; }
+      .hero-icons img { width: 68px; height: 68px; border-radius: 19px; }
+      section { padding: 48px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero > *, .hero-icons img { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">LSS</div>
-    <p class="subtitle">Learning Supervision System &mdash; نظام الإشراف على التعلم</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <img src="assets/tutor-icon.svg" alt="شعار LSS">
+        <span class="wordmark" dir="ltr">LSS</span>
+        <span class="tagline">نظام الإشراف على التعلّم</span>
+      </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="#features">الميزات</a>
+        <a class="nav-link" href="#downloads">التنزيل</a>
+        <a class="nav-link" href="https://github.com/OMA2040" target="_blank" rel="noopener">المطوّر</a>
+        <a class="btn btn-primary btn-sm" href="#downloads">تنزيل الآن</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-icons" aria-hidden="true">
+        <img src="assets/tutor-icon.svg" alt="">
+        <img src="assets/student-icon.svg" alt="">
+      </div>
+      <div>
+        <a class="announce-pill" href="#downloads">
+          <span class="new">جديد</span>
+          <span>الإصدار <span dir="ltr" data-version-for="tutor">v1.0.21</span> متوفر الآن</span>
+          <span class="chev" aria-hidden="true">‹</span>
+        </a>
+      </div>
+      <h1>تحكّم كامل في فصلك ومختبرك الدراسي</h1>
+      <p class="lead">نظام LSS يجمع المراقبة وبثّ الشاشة والاختبارات والتثبيت عن بُعد في تطبيقين خفيفين يعملان على Windows — تطبيق للمعلّم وآخر لأجهزة الطلاب يتصل به تلقائيًا.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#downloads">تنزيل المثبّت</a>
+        <a class="btn btn-ghost" href="#tutor">Tutor للمعلّم</a>
+        <a class="btn btn-ghost" href="#student">Student للطالب</a>
+      </div>
+      <p class="micro">يعمل على <span dir="ltr">Windows x64</span> · التحديثات تصل تلقائيًا بعد التثبيت</p>
+    </div>
+    <section id="features">
+      <div class="section-inner">
+        <h2>كل ما يحتاجه المختبر الدراسي</h2>
+        <p class="section-lead">أدوات الإشراف والتدريس في مكان واحد، بلا تعقيد وبلا اتصال بالإنترنت أثناء الدرس.</p>
+        <div class="features-grid">
+          <div class="feature">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div><h3>مراقبة لحظية</h3><p>حالة الأجهزة والمعالج والذاكرة والعمليات ومنافذ USB تُعرض على لوحة المعلّم مباشرة.</p></div>
+          </div>
+          <div class="feature">
+            <div class="icon-box tint-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21h8M9 9.5l8 3-8 3Z"/></svg></div>
+            <div><h3>بث الشاشة والعرض عن بُعد</h3><p>اشرح الدرس على جميع شاشات الطلاب، وراقب شاشة أي جهاز عن بُعد من لوحتك.</p></div>
+          </div>
+          <div class="feature">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 2.5h6M9.5 14l2 2 3.5-4"/></svg></div>
+            <div><h3>اختبارات وحضور</h3><p>أنشئ الاختبارات وأرسلها إلى الفصل كاملًا، وتابع الحضور وصدّر سجلاته.</p></div>
+          </div>
+          <div class="feature">
+            <div class="icon-box tint-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M12 14l-4-4M12 14l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+            <div><h3>تثبيت عن بُعد</h3><p>ثبّت البرامج على جهاز طالب أو على الفصل كاملًا دفعة واحدة، بصمت وبدون تدخل.</p></div>
+          </div>
+          <div class="feature">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+            <div><h3>قفل الشاشة</h3><p>جمّد أجهزة الطلاب أثناء الاختبار أو الشرح، ثم أعد فتحها بضغطة واحدة.</p></div>
+          </div>
+          <div class="feature">
+            <div class="icon-box tint-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+            <div><h3>جدولة ولوحات فنية</h3><p>مهام مجدولة ومجموعات مستهدفة، وأدوات صيانة متقدمة للفنيين بين المختبرات.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">🎓</div>
-        <h2>LSS Tutor</h2>
-        <p>تطبيق المعلم للتحكّم في بيئة الفصل والمختبر</p>
-        <ul>
-          <li>لوحة تحكم شاملة</li>
-          <li>بث الشاشة والDistance viewing</li>
-          <li>الاختبارات والحضور</li>
-          <li>التثبيت عن بُعد</li>
-          <li>لوحات فنية متقدمة</li>
-        </ul>
-        <span class="version">v1.0.21</span>
-        <br>
-        <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Tutor_1.0.21_x64-setup.exe" class="btn">تنزيل المثبّت</a>
+    <section id="downloads">
+      <div class="section-inner">
+        <h2>تنزيل التطبيقات</h2>
+        <p class="section-lead">اختر تطبيقك حسب دورك في المختبر. بعد التثبيت، تتحقق التطبيقات من وجود تحديثات تلقائيًا.</p>
+        <div class="cards">
+          <article class="card card-tutor" id="tutor">
+            <div class="card-head">
+              <img src="assets/tutor-icon.svg" alt="أيقونة تطبيق المعلّم">
+              <h3><span dir="ltr">LSS Tutor</span></h3>
+            </div>
+            <p class="desc">تطبيق المعلّم للتحكّم في بيئة الفصل والمختبر</p>
+            <ul>
+              <li>لوحة تحكم شاملة</li>
+              <li>بث الشاشة والعرض عن بُعد</li>
+              <li>الاختبارات والحضور</li>
+              <li>التثبيت عن بُعد</li>
+              <li>لوحات فنية متقدمة</li>
+            </ul>
+            <div class="card-foot">
+              <span class="version" dir="ltr" data-version-for="tutor">v1.0.21</span>
+              <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Tutor_1.0.21_x64-setup.exe" class="btn btn-download">تنزيل المثبّت</a>
+            </div>
+          </article>
+
+          <article class="card card-student" id="student">
+            <div class="card-head">
+              <img src="assets/student-icon.svg" alt="أيقونة تطبيق الطالب">
+              <h3><span dir="ltr">LSS Student</span></h3>
+            </div>
+            <p class="desc">عميل خفيف يُثبَّت على أجهزة الطلاب</p>
+            <ul>
+              <li>اتصال تلقائي بالمعلّم</li>
+              <li>عرض شاشة المعلّم</li>
+              <li>استقبال الملفات</li>
+              <li>التثبيت الصامت</li>
+              <li>قفل الشاشة</li>
+            </ul>
+            <div class="card-foot">
+              <span class="version" dir="ltr" data-version-for="student">v1.0.21</span>
+              <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Student_1.0.21_x64-setup.exe" class="btn btn-download">تنزيل المثبّت</a>
+            </div>
+          </article>
+
+          <article class="card" id="updater">
+            <div class="card-head">
+              <span class="icon-placeholder" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></span>
+              <h3><span dir="ltr">LSS Updater</span></h3>
+            </div>
+            <p class="desc">فاحص التحديثات — يكشف التطبيقين على جهازك ويحدّثهما تلقائيًا</p>
+            <ul>
+              <li>كشف النسخة المثبّتة محليًا</li>
+              <li>فحص أحدث إصدار من السيرفر</li>
+              <li>تنزيل التحديث وتشغيله</li>
+            </ul>
+            <div class="card-foot">
+              <span class="version" dir="ltr">v1.0.21</span>
+              <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Updater_1.0.21_x64-setup.exe" class="btn btn-download">تنزيل الفاحص</a>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-icon">💻</div>
-        <h2>LSS Student</h2>
-        <p>عميل خفيف يُثبَّت على أجهزة الطلاب</p>
-        <ul>
-          <li>اتصال تلقائي بالمعلم</li>
-          <li>عرض شاشة المعلم</li>
-          <li>استقبال الملفات</li>
-          <li>التثبيت الصامت</li>
-          <li>قفل الشاشة</li>
-        </ul>
-        <span class="version">v1.0.21</span>
-        <br>
-        <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Student_1.0.21_x64-setup.exe" class="btn">تنزيل المثبّت</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#">
+          <img src="assets/tutor-icon.svg" alt="شعار LSS">
+          <span class="wordmark" dir="ltr">LSS</span>
+        </a>
+        <p>نظام الإشراف على التعلّم — إدارة الفصول والمختبرات الدراسية من لوحة المعلّم.</p>
       </div>
-      <div class="card">
-        <div class="card-icon">🔄</div>
-        <h2>LSS Updater</h2>
-        <p>فاحص التحديثات — يكشف التطبيقين على جهازك ويحدّثهما تلقائياً</p>
-        <ul>
-          <li>كشف النسخة المثبّتة محلياً</li>
-          <li>فحص أحدث إصدار من السيرفر</li>
-          <li>تنزيل التحديث وتشغيله</li>
-        </ul>
-        <span class="version">v1.0.21</span>
-        <br>
-        <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Updater_1.0.21_x64-setup.exe" class="btn">تنزيل الفاحص</a>
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#tutor">تنزيل <span dir="ltr">Tutor</span></a>
+        <a href="#student">تنزيل <span dir="ltr">Student</span></a>
+        <a href="#updater">تنزيل <span dir="ltr">Updater</span></a>
+        <a href="#features">الميزات</a>
+      </div>
+      <div class="footer-col">
+        <h4>روابط التحديث</h4>
+        <a href="tutor/latest.json" dir="ltr">/tutor/latest.json</a>
+        <a href="student/latest.json" dir="ltr">/student/latest.json</a>
+        <p class="note">ملفات <span dir="ltr">JSON</span> التي تستعلمها التطبيقات تلقائيًا عن التحديثات الجديدة.</p>
+      </div>
+      <div class="footer-col">
+        <h4>عن المشروع</h4>
+        <a href="https://github.com/OMA2040" target="_blank" rel="noopener" dir="ltr">GitHub — OMA2040</a>
+        <a href="https://github.com/OMA2040/lss-updater/releases" target="_blank" rel="noopener">جميع الإصدارات</a>
+        <a href="admin/">لوحة الإدارة</a>
       </div>
     </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> <span dir="ltr">LSS</span> — جميع الحقوق محفوظة · المطوّر: <a href="https://github.com/OMA2040" target="_blank" rel="noopener">Muaath Nasser AL-Mamari</a>
+    </div>
+  </footer>
 
-    <footer>
-      <p>Developer: <a href="https://github.com/OMA2040">Muaath Nasser AL-Mamari</a></p>
-      <p style="margin-top:0.5rem">Endpoints: <a href="/student/latest.json">Student Update</a> &middot; <a href="/tutor/latest.json">Tutor Update</a></p>
-    </footer>
-  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    ["tutor", "student"].forEach(function (app) {
+      fetch(app + "/latest.json")
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.version) return;
+          document.querySelectorAll('[data-version-for="' + app + '"]').forEach(function (el) {
+            el.textContent = "v" + data.version;
+          });
+        })
+        .catch(function () { });
+    });
+  </script>
 </body>
 </html>
