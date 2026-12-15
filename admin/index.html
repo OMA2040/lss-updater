@@ -4,133 +4,179 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LSS Admin — مراقبة المستخدمين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #f8f9fb; --surface: #ffffff; --ink: #171717; --muted: #6b7280;
+      --line: #e7e9ee; --blue: #4d6bfe; --blue-dark: #3b54d6;
+      --tutor: #059669; --student: #2563eb; --amber: #d97706;
+      --font-display: "IBM Plex Sans Arabic", "Segoe UI", system-ui, Tahoma, Arial, sans-serif;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-      color: #e2e8f0;
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 2rem;
+      padding: 2rem 1rem 3rem;
     }
     .login-box {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 1rem;
-      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(23, 23, 23, 0.08);
+      padding: 2.25rem 2rem;
       text-align: center;
-      max-width: 360px;
+      max-width: 380px;
       width: 100%;
+      margin-top: 12vh;
     }
-    .login-box h2 { margin-bottom: 1rem; color: #f1f5f9; }
+    .login-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700; letter-spacing: 0;
+      color: var(--ink); margin-bottom: 0.35rem;
+    }
+    .login-box .login-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
     .login-box input {
       width: 100%;
       padding: 0.75rem;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 0.5rem;
-      background: rgba(15, 23, 42, 0.6);
-      color: #e2e8f0;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--ink);
       font-size: 1rem;
+      font-family: inherit;
       margin-bottom: 1rem;
       direction: ltr;
       text-align: center;
     }
+    .login-box input:focus { border-color: var(--blue); outline: 2px solid rgba(77, 107, 254, 0.18); }
     .login-box button {
       width: 100%;
       padding: 0.75rem;
-      background: linear-gradient(135deg, #10b981, #34d399);
+      background: var(--blue);
       border: none;
-      border-radius: 0.5rem;
+      border-radius: 0.6rem;
       color: white;
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+      transition: background 0.15s;
     }
-    .login-box button:hover { filter: brightness(1.1); }
-    .login-box .error { color: #ef4444; font-size: 0.85rem; margin-top: 0.5rem; }
+    .login-box button:hover { background: var(--blue-dark); }
+    .login-box .error { color: #dc2626; font-size: 0.85rem; margin-top: 0.5rem; min-height: 1.2em; }
 
-    .dashboard { display: none; max-width: 800px; width: 100%; }
+    .dashboard { display: none; max-width: 960px; width: 100%; margin: 0 auto; }
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
     }
     .header .logo {
-      font-size: 2.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #10b981, #34d399);
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--tutor), var(--blue));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .header .badge {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      padding: 0.25rem 0.75rem;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
       font-size: 0.75rem;
+      font-weight: 600;
     }
     .export-btn {
       display: inline-block;
       margin-right: 0.5rem;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border: none;
-      border-radius: 0.5rem;
-      color: white;
-      padding: 0.45rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      padding: 0.45rem 1rem;
       font-size: 0.8rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
+      transition: border-color 0.15s;
     }
-    .export-btn:hover { filter: brightness(1.1); }
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .export-btn:hover { border-color: #c9cedb; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .stat-card {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(23, 23, 23, 0.04);
       padding: 1.25rem;
       text-align: center;
     }
-    .stat-card .value { font-size: 2rem; font-weight: 800; color: #34d399; }
-    .stat-card .label { font-size: 0.85rem; color: #94a3b8; margin-top: 0.25rem; }
+    .stat-card .value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: 0; color: var(--tutor); }
+    .stat-card .label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
     .section { margin-bottom: 2rem; }
     .section h3 {
-      font-size: 1.1rem;
-      color: #f1f5f9;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ink);
       margin-bottom: 1rem;
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      border-bottom: 1px solid var(--line);
     }
+    .versions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .app-title { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; margin-bottom: 0.5rem; font-size: 1rem; }
+    .app-title.tutor { color: var(--tutor); }
+    .app-title.student { color: var(--student); }
     .bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
     .bar-row { display: flex; align-items: center; gap: 0.75rem; }
-    .bar-label { min-width: 80px; font-size: 0.85rem; color: #94a3b8; text-align: left; direction: ltr; }
-    .bar-track { flex: 1; height: 24px; background: rgba(15, 23, 42, 0.6); border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
-    .bar-fill.tutor { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-    .bar-fill.student { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-    .bar-count { min-width: 40px; font-size: 0.85rem; color: #e2e8f0; text-align: center; }
+    .bar-label { min-width: 64px; font-size: 0.85rem; color: var(--muted); text-align: left; direction: ltr; font-variant-numeric: tabular-nums; }
+    .bar-track { flex: 1; height: 22px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+    .bar-fill.tutor { background: linear-gradient(90deg, #10b981, var(--tutor)); }
+    .bar-fill.student { background: linear-gradient(90deg, #3b82f6, var(--student)); }
+    .bar-count { min-width: 40px; font-size: 0.85rem; color: var(--ink); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
     .activity-list { display: flex; flex-direction: column; gap: 0.4rem; }
     .activity-row {
       display: flex;
       justify-content: space-between;
-      padding: 0.5rem 0.75rem;
-      background: rgba(15, 23, 42, 0.4);
-      border-radius: 0.5rem;
+      gap: 1rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
       font-size: 0.85rem;
     }
-    .activity-row .date { color: #94a3b8; }
-    .activity-row .count { color: #34d399; font-weight: bold; }
-    footer { text-align: center; color: #475569; font-size: 0.75rem; margin-top: 2rem; }
+    .activity-row .date { color: var(--muted); }
+    .activity-row .count { color: #047857; font-weight: 700; white-space: nowrap; }
+    footer { text-align: center; color: #9ca3af; font-size: 0.75rem; margin-top: 2rem; }
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 0.75rem 2rem; }
+      .login-box { margin-top: 8vh; }
+      .versions-grid { grid-template-columns: 1fr; }
+      .bar-label { min-width: 52px; }
+    }
   </style>
 </head>
 <body>
 
   <!-- Login -->
   <div class="login-box" id="login">
-    <h2>🔒 لوحة المراقبة</h2>
+    <h2>لوحة المراقبة</h2>
+    <p class="login-sub">سجّل الدخول لمتابعة إحصائيات LSS</p>
     <input type="password" id="pwd" placeholder="أدخل كلمة المرور" autofocus />
     <button onclick="doLogin()">دخول</button>
     <div class="error" id="loginErr"></div>
@@ -141,11 +187,11 @@
     <div class="header">
       <div>
         <div class="logo">LSS</div>
-        <p style="color:#94a3b8;font-size:0.9rem">مراقبة المستخدمين</p>
+        <p style="color:var(--muted);font-size:0.9rem">مراقبة المستخدمين</p>
       </div>
       <div>
         <span class="badge" id="lastUpdated"></span>
-        <button class="export-btn" onclick="exportPDF()">📄 تصدير PDF</button>
+        <button class="export-btn" onclick="exportPDF()">تصدير PDF</button>
       </div>
     </div>
 
@@ -159,40 +205,40 @@
         <div class="label">النسخ الحية (آخر 30 يوم)</div>
       </div>
       <div class="stat-card">
-        <div class="value" id="tutorTotal" style="color:#60a5fa">—</div>
+        <div class="value" id="tutorTotal" style="color:#059669">—</div>
         <div class="label"> أجهزة Tutor</div>
       </div>
       <div class="stat-card">
-        <div class="value" id="studentTotal" style="color:#a78bfa">—</div>
+        <div class="value" id="studentTotal" style="color:#2563eb">—</div>
         <div class="label">أجهزة Student</div>
       </div>
       <div class="stat-card">
-        <div class="value" id="totalDownloads" style="color:#fbbf24">—</div>
+        <div class="value" id="totalDownloads" style="color:#d97706">—</div>
         <div class="label">إجمالي التنزيلات</div>
       </div>
     </div>
 
     <div class="section">
-      <h3>📊 التوزيع حسب الإصدار</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <h3>التوزيع حسب الإصدار</h3>
+      <div class="versions-grid">
         <div>
-          <p style="color:#60a5fa;font-weight:bold;margin-bottom:0.5rem">🎓 Tutor</p>
+          <p class="app-title tutor">Tutor</p>
           <div class="bar-chart" id="tutorVersions"></div>
         </div>
         <div>
-          <p style="color:#a78bfa;font-weight:bold;margin-bottom:0.5rem">💻 Student</p>
+          <p class="app-title student">Student</p>
           <div class="bar-chart" id="studentVersions"></div>
         </div>
       </div>
     </div>
 
     <div class="section">
-      <h3>📅 النشاط اليومي (آخر 7 أيام)</h3>
+      <h3>النشاط اليومي (آخر 7 أيام)</h3>
       <div class="activity-list" id="dailyActivity"></div>
     </div>
 
     <div class="section">
-      <h3>📥 عدد التنزيلات (GitHub Releases <span id="downloadTag"></span>)</h3>
+      <h3>عدد التنزيلات (GitHub Releases <span id="downloadTag"></span>)</h3>
       <div class="activity-list" id="downloadList"></div>
     </div>
 
@@ -292,7 +338,7 @@
         document.getElementById("downloadTag").textContent = latest ? latest.tag_name : "—";
         const rows = DOWNLOADS.map((a) => `
               <div class="activity-row">
-                <span class="date">${a.name} <span style="color:#64748b">(${(a.size / 1048576).toFixed(1)} MB)</span></span>
+                <span class="date">${a.name} <span style="color:#6b7280">(${(a.size / 1048576).toFixed(1)} MB)</span></span>
                 <span class="count">${a.count} تنزيل</span>
               </div>`);
         document.getElementById("totalDownloads").textContent = total;
@@ -321,7 +367,7 @@
       } catch (e) {
         alert("تعذّر فتح نافذة التقرير: " + e.message);
       } finally {
-        btn.textContent = "📄 تصدير PDF";
+        btn.textContent = "تصدير PDF";
       }
     }
 
@@ -352,10 +398,10 @@
   @page { size: A4; margin: 12mm; }
   body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #0f172a; margin: 0; }
   .wrap { max-width: 760px; margin: 0 auto; }
-  .band { background: #0f172a; color: #fff; border-radius: 8px; padding: 12px 14px; font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 14px; }
-  h1 { font-size: 20px; text-align: center; margin: 0 0 2px; color: #0d9488; }
+  .band { background: #047857; color: #fff; border-radius: 8px; padding: 12px 14px; font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 14px; }
+  h1 { font-size: 20px; text-align: center; margin: 0 0 2px; color: #047857; }
   .sub { text-align: center; color: #475569; font-size: 12px; margin: 0 0 16px; }
-  h2 { font-size: 15px; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #10b981; color: #0d9488; }
+  h2 { font-size: 15px; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #10b981; color: #047857; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
   th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: right; }
   th { background: #0f172a; color: #fff; font-weight: 600; }
