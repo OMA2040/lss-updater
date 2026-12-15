@@ -43,6 +43,9 @@
     .site-nav { display: flex; align-items: center; gap: 28px; }
     .site-nav a.nav-link { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
     .site-nav a.nav-link:hover { color: var(--ink); }
+    .site-nav a.guide-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    .site-nav a.guide-link:hover { color: var(--ink); }
+    .site-nav a.guide-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 0.6rem 1.4rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
@@ -143,6 +146,7 @@
     @media (max-width: 560px) {
       .site-nav a.nav-link { display: none; }
       .brand .tagline { display: none; }
+      .site-nav a.guide-link .guide-label { display: none; }
       .features-grid { grid-template-columns: 1fr; }
       .hero { padding: 48px 20px 56px; }
       .hero-icons img { width: 68px; height: 68px; border-radius: 19px; }
@@ -165,6 +169,7 @@
       <nav class="site-nav" aria-label="التنقل الرئيسي">
         <a class="nav-link" href="#features">الميزات</a>
         <a class="nav-link" href="#downloads">التنزيل</a>
+        <a class="guide-link" href="guide/" aria-label="دليل النظام المتكامل" title="دليل النظام المتكامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="guide-label">الدليل</span></a>
         <a class="btn btn-primary btn-sm" href="#downloads">تنزيل الآن</a>
       </nav>
     </div>

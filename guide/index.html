@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل النظام المتكامل — LSS</title>
+  <meta name="description" content="الدليل الكامل لنظام LSS للإشراف على التعلّم: شرح مميزات النظام واستخدام تطبيقات Tutor وStudent وUpdater، مع ملف PDF جاهز للتنزيل للفنّيين.">
+  <link rel="icon" href="../assets/tutor-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fb; --surface: #ffffff; --ink: #171717; --muted: #6b7280;
+      --line: #e7e9ee; --blue: #4d6bfe; --blue-dark: #3b54d6;
+      --tutor: #059669; --tutor-dark: #036649;
+      --student: #2563eb; --student-dark: #1e3fae; --radius: 18px;
+      --font-display: "IBM Plex Sans Arabic", "Segoe UI", system-ui, Tahoma, Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(77, 107, 254, 0.18); }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    img { display: block; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand .wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
+    .brand .tagline { font-size: 0.82rem; color: var(--muted); }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav a.nav-link { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    .site-nav a.nav-link:hover { color: var(--ink); }
+    .site-nav a.guide-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    .site-nav a.guide-link:hover { color: var(--ink); }
+    .site-nav a.guide-link.is-current { color: var(--blue-dark); font-weight: 700; }
+    .site-nav a.guide-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.6rem 1.4rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: #c9cedb; }
+    .btn-sm { padding: 0.45rem 1.1rem; font-size: 0.9rem; }
+
+    .guide-hero {
+      background: linear-gradient(to bottom, var(--surface) 55%, var(--bg));
+      text-align: center; padding: 56px 24px 44px;
+    }
+    .guide-hero h1 {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700; letter-spacing: 0; line-height: 1.4; margin-bottom: 6px;
+    }
+    .guide-sub { color: var(--muted); font-size: 1rem; margin-bottom: 14px; }
+    .guide-lead { color: var(--muted); max-width: 640px; margin: 0 auto 18px; font-size: 1.02rem; }
+    .guide-meta {
+      display: inline-block; background: #ecfdf5; color: #047857;
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 22px;
+    }
+    .guide-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .guide-actions .btn { padding: 0.8rem 1.9rem; font-size: 1rem; }
+    .guide-note { color: var(--muted); font-size: 0.88rem; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 24px 8px; }
+    .section {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(23, 23, 23, 0.04);
+      scroll-margin-top: 88px;
+    }
+    .section h2 {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0;
+      color: var(--tutor-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .section h3 {
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: 0;
+      color: #047857; margin: 18px 0 8px;
+    }
+    .section p { color: #374151; margin-bottom: 9px; }
+    .section ul { padding-inline-start: 22px; margin: 8px 0 14px; }
+    .section li { color: #374151; margin-bottom: 6px; }
+    .section li::marker { color: var(--tutor); }
+    .section a { color: var(--blue-dark); }
+    .badge {
+      display: inline-block; background: #ecfdf5; color: #047857; font-size: 0.78rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 999px; margin: 0 3px; border: 1px solid #a7f3d0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #f8fafc; }
+    .card h4 {
+      font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0;
+      color: var(--tutor-dark); margin-bottom: 6px;
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .app-name { display: flex; align-items: center; gap: 10px; margin: 20px 0 8px; }
+    .app-name:first-of-type { margin-top: 4px; }
+    .app-name img, .app-name .app-icon { width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto; }
+    .app-name .app-icon {
+      background: #eef2ff; color: var(--blue); display: flex; align-items: center; justify-content: center;
+    }
+    .app-name .app-icon svg { width: 20px; height: 20px; }
+    .app-name h3 { margin: 0; font-size: 1.15rem; }
+    .app-name .tutor-name { color: var(--tutor-dark); }
+    .app-name .student-name { color: var(--student-dark); }
+    .app-name .updater-name { color: var(--blue-dark); }
+
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 28px 24px 0; margin-top: 40px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding-bottom: 22px; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-brand .brand img { width: 30px; height: 30px; }
+    .footer-brand p { color: var(--muted); font-size: 0.9rem; }
+    .footer-bottom { border-top: 1px solid var(--line); padding: 12px 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .container { padding: 16px 16px 4px; }
+      .section { padding: 22px 18px; }
+    }
+    @media (max-width: 560px) {
+      .site-nav a.nav-link { display: none; }
+      .brand .tagline { display: none; }
+      .site-nav a.guide-link .guide-label { display: none; }
+      .guide-hero { padding: 44px 20px 36px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; line-height: 1.7; }
+      .site-header, footer, .no-print { display: none !important; }
+      .guide-hero { padding: 0 0 14px; background: #fff; }
+      .container { padding: 0; max-width: none; }
+      .section { box-shadow: none; border: 1px solid #e5e7eb; break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/tutor-icon.svg" alt="شعار LSS">
+        <span class="wordmark" dir="ltr">LSS</span>
+        <span class="tagline">نظام الإشراف على التعلّم</span>
+      </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="../#features">الميزات</a>
+        <a class="nav-link" href="../#downloads">التنزيل</a>
+        <a class="guide-link is-current" href="#" aria-current="page" aria-label="دليل النظام المتكامل" title="دليل النظام المتكامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="guide-label">الدليل</span></a>
+        <a class="btn btn-primary btn-sm" href="../#downloads">تنزيل الآن</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="guide-hero">
+      <h1>دليل النظام المتكامل</h1>
+      <div class="guide-sub" dir="ltr">Learning Supervision System — LSS</div>
+      <p class="guide-lead">مرجع شامل لنظام LSS للإشراف على التعلّم: مميزات النظام كاملة، وشرح استخدام تطبيقات المعلّم والطالب وفاحص التحديثات — للاستخدام اليومي وللفنّيين المسؤولين عن المختبرات.</p>
+      <div><span class="guide-meta" data-version-for="tutor">الإصدار —</span></div>
+      <div class="guide-actions no-print">
+        <a class="btn btn-primary" href="../assets/guide.pdf" download>تنزيل الدليل PDF</a>
+        <a class="btn btn-ghost" href="#apps">استخدام التطبيقات الثلاثة</a>
+      </div>
+      <p class="guide-note no-print">يمكن للفنّيين تنزيل هذا الدليل كاملًا كملف PDF من الزر أعلاه.</p>
+    </div>
+    <div class="container">
+      <div class="section" id="apps">
+        <h2>استخدام التطبيقات الثلاثة</h2>
+        <p>يتكوّن نظام LSS من تطبيقين يعملان معًا على الشبكة المحلية (المعلّم والطالب)، وتطبيق ثالث مستقل لفاحص التحديثات. إليك شرح استخدام كل تطبيق:</p>
+
+        <div class="app-name">
+          <img src="../assets/tutor-icon.svg" alt="">
+          <h3 class="tutor-name">تطبيق المعلّم — Tutor</h3>
+        </div>
+        <ul>
+          <li><strong>التثبيت والتشغيل:</strong> ثبّت <span dir="ltr">LSS Tutor</span> على جهاز المعلّم (Windows ‏64-bit) من <a href="../#downloads">قسم التحميلات</a> ثم شغّله؛ يعمل كخادم يكتشف أجهزة الطلاب المتصلة تلقائيًّا على الشبكة المحلية.</li>
+          <li><strong>اللوحة الرئيسية:</strong> نظرة شاملة على كل الأجهزة المتصلة وحالتها لحظيًّا، ومنها تُدار الجلسة كاملة.</li>
+          <li><strong>الاختبارات والحضور:</strong> أنشئ الاختبارات وأرسلها للطلاب وتتبّع الإجابات والنتائج، وسجّل الحضور وصدّر تقاريره (تفاصيلها في قسم <a href="#exams">نظام الاختبارات</a> أدناه).</li>
+          <li><strong>البث والعرض:</strong> بثّ شاشة المعلّم لجميع الطلاب، أو اعرض شاشة طالب معين على بقية الفصل.</li>
+          <li><strong>المنهج والتثبيت عن بُعد:</strong> عرّف البرامج المطلوبة بكل جهاز، افحص الناقص منها، وثبّته صامتًا على الأجهزة فرديًّا أو جماعيًّا.</li>
+          <li><strong>التحكم والجدولة:</strong> قفل الشاشة (Kiosk) أثناء الامتحانات، حظر المواقع والتطبيقات، جدولة المهام، وتقسيم الطلاب في مجموعات.</li>
+          <li><strong>وضع الفنّي:</strong> اتّصل بمعامل متعددة عن بُعد وأدِر أجهزة أي معمل من لوحة واحدة (انظر <a href="#technician">قسم وضع الفنّي</a>).</li>
+        </ul>
+
+        <div class="app-name">
+          <img src="../assets/student-icon.svg" alt="">
+          <h3 class="student-name">تطبيق الطالب — Student</h3>
+        </div>
+        <ul>
+          <li><strong>التثبيت:</strong> ثبّت <span dir="ltr">LSS Student</span> على كل جهاز طالب، حيث يُثبّت بصلاحيات <span dir="ltr">Administrator</span> — مطلوبة لتنفيذ أوامر التثبيت والتحكّم الواردة من المعلّم.</li>
+          <li><strong>الاتصال بالمعلّم:</strong> يسجّل نفسه تلقائيًّا عند التشغيل ويتصل بلوحة المعلّم عبر الشبكة المحلية نفسها، دون إعداد يدوي.</li>
+          <li><strong>أثناء الحصة:</strong> يستقبل بث الشاشة والاختبارات والملفات والإشعارات، ويرفع الطالب يده ويجيب على الاختبارات التفاعلية من جهازه.</li>
+          <li><strong>تنفيذ الأوامر:</strong> ينفّذ ما يرسله المعلّم (تثبيت صامت للبرامج، قفل الشاشة، مهام مجدولة) ويبلّغ بحالة الجهاز أولًا بأول.</li>
+        </ul>
+
+        <div class="app-name">
+          <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
+          <h3 class="updater-name">فاحص التحديثات — Updater</h3>
+        </div>
+        <ul>
+          <li><strong>الغرض:</strong> تطبيق صغير مستقل يفحص توفّر إصدار أحدث من تطبيقَي المعلّم والطالب على سيرفر التحديثات، حتى تبقى الأجهزة محدّثة دون الحاجة لتشغيل لوحة التحكم.</li>
+          <li><strong>طريقة العمل:</strong> يكشف النسخة المثبتة محليًّا ويقارنها بآخر إصدار منشور، ثم ينزّل المثبّت الجديد (الموقّع رقميًّا) ويثبّته.</li>
+          <li><strong>استخدام الفنّي:</strong> شغّله على الأجهزة قبل بدء اليوم الدراسي أو على أجهزة خارج جلسة المعلّم لتحديث التطبيقات دفعة واحدة، ثم تحقق أن الإصدار المعروض هو الأحدث.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="overview">
+        <h2>نظرة عامة على النظام</h2>
+        <p>نظام <strong>LSS</strong> (Learning Supervision System) هو منصة تفاعلية متكاملة لإدارة الفصول الدراسية الرقمية. يتكون النظام من مكونين رئيسيين:</p>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card"><h4>تطبيق المعلم (Tutor)</h4><p>يُثبّت على جهاز المعلم ويتيح التحكم الكامل بالفصل: إرسال الاختبارات، البث المباشر للشاشة، إدارة الحظر، التصحيح الآلي، والإحصائيات.</p></div>
+          <div class="card"><h4>تطبيق الطالب (Student)</h4><p>يُثبّت على أجهزة الطلاب ويتيح استقبال الاختبارات، عرض البث المباشر، رفع اليد، والإجابة على الاختبارات التفاعلية.</p></div>
+        </div>
+      </div>
+
+      <div class="section" id="exams">
+        <h2>نظام الاختبارات</h2>
+        <h3>أنواع الأسئلة</h3>
+        <p>يدعم النظام <strong>6 أنواع</strong> من الأسئلة المصممة خصيصاً لبيئة الفصل التفاعلي:</p>
+        <ul>
+          <li><span class="badge">اختيار من متعدد</span> أسئلة بخيارات متعددة مع إجابة صحيحة واحدة. يدعم خلط الخيارات عشوائياً لمنع الغش.</li>
+          <li><span class="badge">صح/خطأ</span> سؤال ثنائي الإجابة مع اختيار صواب أو خطأ. مثالي للاختبارات السريعة.</li>
+          <li><span class="badge">إجابة قصيرة</span> سؤال مفتوح يجيب فيه الطالب كتابةً. يدعم التصحيح اليدوي أو الآلي.</li>
+          <li><span class="badge">ترتيب</span> ترتيب مجموعة من العناصر بالترتيب الصحيح. يتم التصحيح آلياً بمقارنة الترتيب.</li>
+          <li><span class="badge">توصيل</span> توصيل عناصر العمود الأيمن بالأيسر. يخزّن الأزواج بصيغة "أ | 1".</li>
+          <li><span class="badge">املأ الفراغ</span> سؤال مع فراغات {___} في النص. يدعم فراغات متعددة مفصولة بـ ||.</li>
+        </ul>
+        <h3>إنشاء الاختبارات</h3>
+        <ul>
+          <li><strong>محرر متكامل:</strong> واجهة بسيطة لإنشاء الأسئلة وتحريرها مع خيارات السحب والإفلات لإعادة الترتيب.</li>
+          <li><strong>تجميع الأسئلة:</strong> إضافة أقسام للأسئلة (مثلاً: القسم الأول، القسم الثاني) لعرض منظم.</li>
+          <li><strong>صور الأسئلة:</strong> إرفاق صورة مع كل سؤال (يتم تخزينها كـ base64 داخل السؤال).</li>
+          <li><strong>مستوى الصعوبة:</strong> وسم كل سؤال بـ (سهل / متوسط / صعب) مع شريط إحصائي يظهر توزيع الصعوبات.</li>
+          <li><strong>قوالب جاهزة:</strong> زر "قالب" يضيف سؤالاً عشوائياً من 6 قوالب معدة مسبقاً (واحد لكل نوع).</li>
+          <li><strong>نسخ ولصق:</strong> نسخ أي سؤال ولصقه لإنشاء نسخة مشابهة وتعديلها.</li>
+          <li><strong>طي/توسيع:</strong> طي تفاصيل السؤال للاحتفاظ فقط بشريط العنوان لتوفير المساحة عند التحرير.</li>
+          <li><strong>بحث وتصفية:</strong> البحث بين الأسئلة أثناء التحرير للعثور على سؤال معين بسرعة.</li>
+        </ul>
+        <h3>بنك الأسئلة</h3>
+        <ul>
+          <li><strong>حفظ السؤال:</strong> حفظ أي سؤال في بنك الأسئلة لاستخدامه لاحقاً.</li>
+          <li><strong>اختيار عشوائي:</strong> اختيار عدد معين من الأسئلة عشوائياً من البنك مع فلتر حسب المادة والصعوبة.</li>
+          <li><strong>اختيار متعدد:</strong> اختيار أسئلة متعددة من البنك وإضافتها دفعة واحدة للاختبار.</li>
+          <li><strong>بحث وتصفية:</strong> البحث في البنك حسب النص أو المادة أو مستوى الصعوبة.</li>
+          <li><strong>استيراد/تصدير:</strong> تصدير البنك بصيغة CSV أو Excel، واستيراد أسئلة من ملف.</li>
+        </ul>
+        <h3>خيارات متقدمة</h3>
+        <ul>
+          <li><strong>خلط عشوائي:</strong> خلط ترتيب الأسئلة لكل طالب بشكل فردي عند الإرسال.</li>
+          <li><strong>خلط الخيارات:</strong> خلط خيارات أسئلة الاختيار من متعدد لكل طالب على حدة.</li>
+          <li><strong>نقطة النجاح:</strong> تحديد نسبة مئوية كحد أدنى للنجاح (مثلاً 60%). يتم عرض (ناجح/راسب) في النتائج.</li>
+          <li><strong>وضع تجريبي:</strong> إرسال الاختبار للطلاب دون إرسال النتائج للمعلم. الطالب يرى شارة "وضع تجريبي" أرجوانية.</li>
+          <li><strong>إعادة الاختبار:</strong> زر "إعادة" للطلاب الراسبين لإنشاء نسخة جديدة وإرسالها لهم.</li>
+          <li><strong>إعادة تعيين طالب:</strong> مسح إجابات طالب معين ليبدأ الاختبار من الصفر.</li>
+          <li><strong>جدولة الاختبار:</strong> تحديد وقت محدد لبدء الاختبار تلقائياً.</li>
+        </ul>
+        <h3>التصحيح والنتائج</h3>
+        <ul>
+          <li><strong>تصحيح آلي كامل:</strong> جميع أنواع الأسئلة يتم تصحيحها آلياً بمقارنة الإجابة مع الإجابة الصحيحة (مع تجريد النصوص من التشكيل والهمزات).</li>
+          <li><strong>تصحيح يدوي:</strong> النقر على خلية إجابة في جدول النتائج لفتح محرر الدرجات وتعيين درجة وتعليق.</li>
+          <li><strong>تصحيح الكل:</strong> زر "تصحيح الكل" يصحح تلقائياً جميع الخلايا غير المصححة دفعة واحدة.</li>
+          <li><strong>تعطيل التصحيح الآلي:</strong> خيار لكل سؤال إجابة قصيرة لتعطيل التصحيح الآلي وجعله يدوياً بالكامل.</li>
+          <li><strong>درجات جزئية:</strong> إدخال درجات جزئية (مثلاً 1.5 من 2) مع تعليق اختياري.</li>
+          <li><strong>حفظ الدرجات:</strong> حفظ جميع الدرجات المعدلة إلى قاعدة البيانات.</li>
+          <li><strong>إرسال النتيجة:</strong> إرسال نتيجة كل طالب أو نتائج الجميع إلى أجهزتهم.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="analytics">
+        <h2>تحليلات وإحصائيات</h2>
+        <div class="grid-2">
+          <div class="card"><h4>متوسط الفصل</h4><p>يعرض متوسط درجات الفصل مع رسم بياني لتوزيع الدرجات من 0 إلى الدرجة القصوى.</p></div>
+          <div class="card"><h4>أصعب الأسئلة</h4><p>يكشف تلقائياً أصعب 5 أسئلة بناءً على أقل نسبة إجابات صحيحة.</p></div>
+          <div class="card"><h4>تحليل متقدم</h4><p>مؤشر الصعوبة (كلما زاد، كان السؤال أسهل) ومؤشر التمييز (قدرة السؤال على تمييز الطلاب المتفوقين من الضعاف).</p></div>
+          <div class="card"><h4>إحصائيات عامة</h4><p>لوحة إحصائيات عبر جميع الاختبارات: إجمالي الاختبارات، الأسئلة، الإجابات، نسبة النجاح، وأصعب 10 أسئلة على الإطلاق.</p></div>
+        </div>
+        <h3>التقارير والتصدير</h3>
+        <ul>
+          <li><strong>PDF شامل:</strong> تصدير جدول النتائج الكامل كملف PDF بضغطة زر.</li>
+          <li><strong>PDF فردي:</strong> تصدير تقرير منفصل لكل طالب يعرض إجاباته ودرجته والإجابات الصحيحة.</li>
+          <li><strong>Excel:</strong> تصدير جميع النتائج بصيغة Excel للتحليل في برامج الجداول.</li>
+          <li><strong>DOCX:</strong> تصدير الاختبار بصيغة DOCX للطباعة أو التعديل في Word.</li>
+          <li><strong>JSON:</strong> استيراد وتصدير الاختبارات كاملةً بصيغة JSON للمشاركة والنسخ الاحتياطي.</li>
+        </ul>
+      </div>
+      <div class="section" id="streaming">
+        <h2>نظام البث المباشر</h2>
+        <ul>
+          <li><strong>بث الشاشة:</strong> بث شاشة المعلم مباشرة إلى جميع أجهزة الطلاب في الوقت الفعلي.</li>
+          <li><strong>جودة البث:</strong> ثلاثة مستويات للجودة: عادية، عالية الدقة (HD)، كاملة الدقة (FHD).</li>
+          <li><strong>معدل البث:</strong> تحكم في معدل الإطارات لتقليل استخدام الشبكة.</li>
+          <li><strong>إيقاف البث:</strong> إيقاف البث عن طالب معين أو عن الجميع.</li>
+          <li><strong>عرض بث الطالب:</strong> فتح نافذة لعرض شاشة طالب معين من جهاز المعلم.</li>
+          <li><strong>عرض شاشة طالب (Showcase):</strong> عرض شاشة طالب معين على بقية أجهزة الفصل.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="control">
+        <h2>الرقابة والتحكم</h2>
+        <div class="grid-2">
+          <div class="card"><h4>حظر المواقع</h4><p>إدارة قائمة المواقع المحظورة على أجهزة الطلاب. يمكن الحظر والإلغاء بشكل فردي أو لجميع الطلاب.</p></div>
+          <div class="card"><h4>حظر USB</h4><p>حظر/السماح بمنافذ USB على أجهزة الطلاب لمنع نسخ الملفات.</p></div>
+          <div class="card"><h4>التشغيل التلقائي</h4><p>تشغيل تطبيق معين (مثل اختبار أو برنامج) عن بُعد على أجهزة الطلاب.</p></div>
+          <div class="card"><h4>رفع اليد</h4><p>الطلاب يمكنهم رفع اليد إلكترونياً ويظهر إشعار للمعلم مع اسم الطالب.</p></div>
+          <div class="card"><h4>التحكم بالجهاز</h4><p>كتم الصوت، تعطيل الطباعة، قفل الواي فاي، وإيقاف/إعادة تشغيل الأجهزة عن بُعد.</p></div>
+          <div class="card"><h4>سجل التدقيق</h4><p>تسجيل جميع العمليات والأوامر الصادرة مع عارض للسجل داخل الإعدادات.</p></div>
+        </div>
+      </div>
+
+      <div class="section" id="technician">
+        <h2>وضع الفنّي (Technician)</h2>
+        <ul>
+          <li><strong>معامل متعددة:</strong> الاتصال بعدة معامل عن بُعد في آن واحد بكلمة مرور، مع لوحة موحّدة لكل الأجهزة عبر المعامل.</li>
+          <li><strong>فحص الأجهزة:</strong> جلب معلومات العتاد، تحديثات Windows (Hotfixes)، قراءة/كتابة الريجستري، واستهلاك الشبكة وحالة الإنترنت.</li>
+          <li><strong>عرض شاشة عن بُعد:</strong> فتح عارض لشاشة أي جهاز في أي معمل متصل.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="classroom">
+        <h2>إدارة الفصل</h2>
+        <ul>
+          <li><strong>كشف الحضور:</strong> تسجيل تلقائي لحضور الطلاب عند اتصالهم بالشبكة مع إمكانية تصدير التقرير.</li>
+          <li><strong>إرسال الإشعارات:</strong> إرسال رسائل نصية وإشعارات لأجهزة الطلاب.</li>
+          <li><strong>الاستطلاعات:</strong> إرسال استطلاعات رأي سريعة (نعم/لا) وجمع النتائج فوراً.</li>
+          <li><strong>إدارة الفصول:</strong> تنظيم الطلاب في فصول ومجموعات لتسهيل الإدارة.</li>
+          <li><strong>الدردشة:</strong> نظام مراسلة فورية بين المعلم والطلاب.</li>
+          <li><strong>كلمة المرور:</strong> إرسال كلمة مرور للطلاب للتحكم في الدخول إلى الشبكة.</li>
+          <li><strong>إدارة التطبيقات:</strong> حظر تطبيقات معينة عن العمل على أجهزة الطلاب.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="settings">
+        <h2>الإعدادات والتخصيص</h2>
+        <ul>
+          <li><strong>السمات:</strong> وضع فاتح ووضع داكن مع تبديل سريع بالاختصار Ctrl+Shift+T.</li>
+          <li><strong>حجم البطاقات:</strong> تحكم بحجم بطاقات عرض الطلاب (صغير/متوسط/كبير).</li>
+          <li><strong>أيقونات الرأس:</strong> اختيار حجم أيقونات شريط العنوان.</li>
+          <li><strong>المنافذ:</strong> تخصيص منافذ الاتصال (WebSocket، UDP) لتجنب التعارض.</li>
+          <li><strong>معرف المعمل:</strong> تحديد معرف المعمل لمنع التداخل على نفس الشبكة.</li>
+          <li><strong>تعداد تلقائي:</strong> إعداد خاص بالمعامل لتعيين أسماء للطلاب تلقائياً.</li>
+          <li><strong>النسخ الاحتياطي التلقائي:</strong> نسخ احتياطي لقاعدة البيانات كل 30 دقيقة، يحتفظ بآخر 20 نسخة.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="printing">
+        <h2>الطباعة والمعاينة</h2>
+        <ul>
+          <li><strong>معاينة الطباعة:</strong> نافذة معاينة بتصميم ورقة بيضاء قبل الطباعة الفعلية.</li>
+          <li><strong>طباعة الأسئلة فقط:</strong> طباعة الاختبار بدون الإجابات (للتوزيع على الطلاب ورقيّاً).</li>
+          <li><strong>ترويسة وتذييل:</strong> إضافة ترويسة وتذييل مخصصين للطباعة.</li>
+          <li><strong>طباعة التوصيل:</strong> أسئلة التوصيل تُطبع كقائمة مع فراغات ومجموعة إجابات في الأسفل.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="tablets">
+        <h2>دعم الأجهزة اللوحية</h2>
+        <ul>
+          <li>واجهة الاختبار متوافقة مع شاشات اللمس.</li>
+          <li>تأثيرات لمس سلسة مع إلغاء تأثير النقر المزدوج.</li>
+          <li>حجم عناصر تفاعلية مناسب (14-18px) لتجربة لمس مريحة.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="network">
+        <h2>الشبكة والاتصال</h2>
+        <ul>
+          <li><strong>اكتشاف تلقائي:</strong> أجهزة الطلاب تُكتشف تلقائياً عبر UDP على الشبكة المحلية.</li>
+          <li><strong>خادم WebSocket:</strong> اتصال ثنائي الاتجاه في الوقت الفعلي عبر WebSocket.</li>
+          <li><strong>إعادة الاتصال:</strong> إعادة اتصال تلقائي عند انقطاع الشبكة.</li>
+          <li><strong>حالة الاتصال:</strong> عرض حالة اتصال كل طالب مع مؤشرات مرئية.</li>
+        </ul>
+      </div>
+      <div class="section" id="monitor">
+        <h2>مراقبة النظام (System Monitor)</h2>
+        <p>نافذة تحكم متقدمة تعرض معلومات تفصيلية عن أجهزة الطلاب المتصلة، وتتضمن <strong>5 تبويبات</strong>:</p>
+        <h3>تبويب البرامج (Apps)</h3>
+        <ul>
+          <li><strong>جلب البرامج:</strong> زر "جلب الكل" يستعلم عن البرامج المثبتة على جميع الأجهزة المتصلة دفعة واحدة.</li>
+          <li><strong>جلب فردي:</strong> زر تحديث بجانب كل جهاز لجلب برامجه بشكل منفرد.</li>
+          <li><strong>آخر تحديث:</strong> عرض زمن آخر استعلام بجانب اسم كل جهاز.</li>
+          <li><strong>حفظ تلقائي:</strong> يتم حفظ قائمة البرامج في قاعدة البيانات فور وصولها، وتُحمّل تلقائياً عند فتح النافذة.</li>
+          <li><strong>بحث وتصفية:</strong> بحث نصي، فلتر حسب الناشر، إخفاء البرامج بدون إصدار، فرز أبجدي.</li>
+          <li><strong>مقارنة (Compare Mode):</strong> يُظهر الفروقات بين جهازين جنباً إلى جنب مع تمييز اللون الأخضر (موجود) والأحمر (مفقود).</li>
+          <li><strong>طيّ/توسيع:</strong> طيّ قائمة جهاز لتوفير المساحة مع عرض عدد البرامج.</li>
+          <li><strong>مؤشر التحميل:</strong> عداد متحرك يظهر عدد الأجهزة الجاري جلبها وعدد المتبقي.</li>
+          <li><strong>مهلة زمنية (15 ثانية):</strong> إذا لم يستجب جهاز خلال 15 ثانية، يُلغى الطلب تلقائياً ويُشار إليه.</li>
+          <li><strong>حذف جهاز:</strong> زر X لحذف جهاز من القائمة المؤقتة.</li>
+          <li><strong>إلغاء تثبيت عن بُعد:</strong> زر حذف بجانب كل تطبيق لإرسال أمر إلغاء التثبيت. الطالب ينفذه عبر PowerShell من Registry UninstallString.</li>
+          <li><strong>تصدير Excel:</strong> تصدير جميع البرامج بصيغة XLSX.</li>
+          <li><strong>Wake-on-LAN:</strong> زر إيقاظ بجانب كل جهاز لإرسال حزمة إيقاظ (Magic Packet) عبر UDP على المنفذين 9 و 7.</li>
+        </ul>
+        <h3>تبويب الإحصائيات (Stats)</h3>
+        <ul>
+          <li><strong>أكثر البرامج شيوعاً:</strong> قائمة مرتبة حسب عدد الأجهزة التي تحتوي على البرنامج.</li>
+          <li><strong>رسم بياني:</strong> شريط بياني يوضح توزيع البرامج على الأجهزة.</li>
+          <li><strong>الفرز:</strong> فرز حسب الأجهزة أو مرات التثبيت.</li>
+        </ul>
+        <h3>تبويب التحقق من المنهج (Curriculum)</h3>
+        <ul>
+          <li><strong>إدخال المنهج:</strong> جدول لإدخال أسماء البرامج والإصدارات المتوقعة يدوياً.</li>
+          <li><strong>لصق مجمع:</strong> لصق قائمة من Excel بنسخ عمودين (اسم البرنامج والإصدار).</li>
+          <li><strong>استيراد CSV:</strong> رفع ملف CSV يحتوي على أسماء البرامج والإصدارات.</li>
+          <li><strong>بريستات (Presets):</strong> حفظ المناهج كبريستات وإعادة تحميلها وحذفها.</li>
+          <li><strong>عرض لكل برنامج:</strong> يعرض لكل برنامج في المنهج حالته (موجود/مفقود)، الأجهزة التي يتوفر عليها، والإصدارات الموجودة.</li>
+          <li><strong>عرض لكل جهاز:</strong> التبديل إلى عرض يظهر لكل جهاز البرامج الموجودة والمفقودة مع ترميز لوني (أخضر/أحمر).</li>
+          <li><strong>زر تحديث للجهاز:</strong> تحديث برامج جهاز معين داخل عرض الجهاز.</li>
+          <li><strong>مقارنة ذكية للإصدارات (versionMatch):</strong> يقسم الإصدار إلى أجزاء رقمية ويقارنها. مثلاً 16.0 تطابق 16.0.1 (تطابق بادئة) بينما 15.0 لا تطابق 16.0.</li>
+          <li><strong>تصفية النتائج:</strong> زر "المفقود فقط" لإخفاء البرامج الموجودة، وزر "الأكثر فقداناً أولاً" لترتيب البرامج حسب عدد الأجهزة المفقودة عليها.</li>
+          <li><strong>حفظ النتائج:</strong> حفظ نتيجة التحقق في قاعدة البيانات مع التاريخ والوقت.</li>
+          <li><strong>سجل النتائج:</strong> قائمة منسدلة (Dropdown) لتحميل نتائج تحقق سابقة وعرضها.</li>
+          <li><strong>تثبيت عن بُعد:</strong> زر تثبيت بجانب كل برنامج مفقود. يفتح حوار اختيار ملف ← يرسله مقسماً إلى أجزاء ← ينتظر تأكيد الاستلام ← يرسل أمر تشغيل ← ينفّذ بصمت ← يعيد جلب البرامج.</li>
+        </ul>
+        <h3>تبويب العمليات (Processes)</h3>
+        <ul>
+          <li><strong>جلب العمليات:</strong> زر "جلب الكل" يستعلم عن العمليات الجارية على جميع الأجهزة المتصلة.</li>
+          <li><strong>عرض تفصيلي:</strong> لكل جهاز جدول بالعمليات يشمل: اسم العملية، PID، استخدام CPU (بالثواني)، استخدام RAM (بالميجابايت).</li>
+          <li><strong>بحث:</strong> فلترة العمليات حسب الاسم.</li>
+          <li><strong>إنهاء عملية:</strong> زر "إنهاء" لكل عملية يرسل أمر KILL_PROCESS لإنهائها عبر taskkill /F.</li>
+        </ul>
+        <h3>الحظر التلقائي للتطبيقات (Auto-Block)</h3>
+        <ul>
+          <li><strong>إضافة تطبيقات للحظر:</strong> إدخال أسماء تطبيقات في تبويب البرامج وحفظها.</li>
+          <li><strong>واجهة وسوم (Tags):</strong> عرض التطبيقات المحظورة كوسوم مع زر X للإزالة.</li>
+          <li><strong>حفظ في قاعدة البيانات:</strong> تستمر التطبيقات المحظورة بعد إعادة تشغيل المعلم.</li>
+          <li><strong>تطبيق تلقائي:</strong> عند اتصال طالب جديد، يُرسل له أمر حظر لكل تطبيق في القائمة تلقائياً.</li>
+          <li><strong>إيقاظ (WOL):</strong> زر "إيقاظ" في عرض أجهزة المنهج وفي تبويب البرامج لإرسال Wake-on-LAN لجهاز معين.</li>
+          <li><strong>تقرير شامل:</strong> زر "تقرير شامل" في أسفل النافذة يُنشئ ملف HTML يحتوي على جميع البيانات (البرامج، الإحصائيات، نتيجة التحقق) ويُحمل تلقائياً.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="requirements">
+        <h2>متطلبات التشغيل</h2>
+        <ul>
+          <li>نظام التشغيل: Windows 10 أو 11 (تطبيق سطح مكتب).</li>
+          <li>الشبكة: اتصال محلي (LAN) بين أجهزة المعلم والطلاب.</li>
+          <li>المنافذ: منفذ WebSocket (افتراضي 21934) ومنفذا UDP (افتراضي 41234 و 41235).</li>
+          <li>مساحة التخزين: 200 ميجابايت للتثبيت + مساحة إضافية للبيانات.</li>
+          <li>الذاكرة: 2 جيجابايت رام أو أكثر.</li>
+        </ul>
+      </div>
+
+      <div class="guide-actions no-print" style="margin-bottom:8px">
+        <a class="btn btn-primary" href="../assets/guide.pdf" download>تنزيل الدليل PDF</a>
+        <a class="btn btn-ghost" href="../#downloads">تحميل التطبيقات</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <img src="../assets/tutor-icon.svg" alt="شعار LSS">
+          <span class="wordmark" dir="ltr">LSS</span>
+        </a>
+        <p>نظام الإشراف على التعلّم — إدارة الفصول والمختبرات الدراسية من لوحة المعلّم.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> <span dir="ltr">LSS</span> — جميع الحقوق محفوظة · المطوّر: <span dir="ltr">Muaath Nasser AL-Mamari</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    fetch("../tutor/latest.json")
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !data.version) return;
+        document.querySelectorAll('[data-version-for="tutor"]').forEach(function (el) {
+          el.textContent = "الإصدار v" + data.version;
+        });
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
