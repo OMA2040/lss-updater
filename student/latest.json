@@ -1,11 +1,11 @@
 {
-  "version": "1.0.22",
-  "notes": "إصلاحات نظام الاختبارات وقفل الاسم:\n• قفل اسم الطالب المُدخَل من المعلم: لا يُستبدل من جهاز الطالب مهما حاول تغييره، ويبقى محفوظاً مع الصف والمجموعة بعد إعادة تشغيل تطبيق المعلم.\n• إرسال الاختبار للجميع يخلط ترتيب الأسئلة والخيارات لكل طالب على حدة مع مؤقّت موحّد.\n• عرض اسم الطالب وحالة التقدم مباشرة أثناء الاختبار (بدأ / يجيب / سلّم).\n• نتيجة الطالب تصل إلى جهازه فقط وتُعرض في نافذة واضحة بالدرجة وتفاصيل كل سؤال.\n• الاختبارات المجدولة تتحول إلى «نشط» تلقائياً عند انطلاقها.\n\nExam fixes: per-student shuffling on send-to-all with a unified timer, live progress with student names, results delivered only to the graded student in a clear score modal, scheduled tests becoming active on launch. Teacher-set student names are now locked and persist across tutor restarts.",
-  "pub_date": "2026-12-15T13:22:51.311Z",
+  "version": "1.0.23",
+  "notes": "إصدار 1.0.23 — تحسينات شاملة:\n• المحدّث: استئناف تنزيل التحديثات عند الانقطاع من حيث توقف، مع شريط تقدم واضح.\n• واجهة الامتحانات أعيد تصميمها: قائمة وتفاصيل جنباً إلى جنب، شرائح حالة بعدّادات، نافذة أكبر ثابتة الحجم، وتبويبات تحليلات ومعلمين موحّدة.\n• مؤقّت ذكي: يُغلق الاختبار تلقائياً عند تسليم جميع الطلاب أو انتهاء الوقت مع إشعار بالسبب، ونافذة نتائج قابلة للتكبير.\n• إصلاح مهم: تعديل اسم الطالب أو فصله من المعلم يصل الآن إلى الطالب فوراً، والفصول تبقى محفوظة بعد إعادة تشغيل تطبيق المعلم.\n• القائمة السريعة: بطاقة حديثة بشبكة أيقونات للمجموعات.\n• إصلاحات أمنية ومنطقية متفرقة في محرر الأسئلة ومنشئ الاختبارات.\n\nLSS 1.0.23: resumable update downloads; redesigned exams window (master-detail list, status chips with counts, unified analytics and teachers tabs, larger fixed-size window); smart exam timer that auto-closes when all expected students submit or time expires, with a reason toast; maximizable results window; teacher name/class edits now reach students instantly and classes persist across tutor restarts; modern quick-menu card with icon grids; assorted security and question-editor fixes.",
+  "pub_date": "2026-12-15T21:22:31.467Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXNzUnNENlNicTNhVTNMTzJSL0JlVEN5ZmV0aEZuOGtKVlZ0QnRaR3N0UFVpLzlzYzV5REtWV0VmNFZZODBMOHdPeldueHBRdzcrSWJrZDEvN1ZlbFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQwMzczCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjIyX3g2NC1zZXR1cC5leGUKbEdObS94T1ZDbWpsT01SUVpDWHdoM3cvZ1hhUzl0UWVzWVMzWFk4RUZEazRISm90L1RSRHltVWZKVTl5YTRScmVwcnV3d3ZJZDRyQVdmRTVOLy9CQWc9PQo=",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.22/LSS.Student_1.0.22_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcW1QYlJLbVJZQjByajdpZ1BoTzNDaWlsT1p1UUJabWNPRzhYRERTMHJyaGtkem9rdmhaeUtMbnZJL1l6dmhwYjRpK3E4RVNPS1MxZk9ndlJrMFJCeEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzY5MjE3CWZpbGU6TFNTIFN0dWRlbnRfMS4wLjIzX3g2NC1zZXR1cC5leGUKUDE4dkV5TTdybHNlKzVhSi9RMFI4NXpHWm1HUWVDY3YzbHNSbXMrUXpWanBCckV5Y3hlSkNHN1VrcUlQaDYwamRRYUVTVDFYTWg0dUlnVGRkZGJVQ1E9PQo=",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.23/LSS.Student_1.0.23_x64-setup.exe"
     }
   }
 }
