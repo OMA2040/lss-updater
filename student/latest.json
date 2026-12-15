@@ -1,11 +1,11 @@
 {
-  "version": "1.0.21",
-  "notes": "يوجد تحديث جديد — الإصدار 1.0.21: إصلاح تحديث حالة الطلاب لحظياً وتعديل بيانات الطالب من المعلم وإصلاحات واجهة",
-  "pub_date": "2026-12-12T06:48:10.834Z",
+  "version": "1.0.22",
+  "notes": "إصلاحات نظام الاختبارات وقفل الاسم:\n• قفل اسم الطالب المُدخَل من المعلم: لا يُستبدل من جهاز الطالب مهما حاول تغييره، ويبقى محفوظاً مع الصف والمجموعة بعد إعادة تشغيل تطبيق المعلم.\n• إرسال الاختبار للجميع يخلط ترتيب الأسئلة والخيارات لكل طالب على حدة مع مؤقّت موحّد.\n• عرض اسم الطالب وحالة التقدم مباشرة أثناء الاختبار (بدأ / يجيب / سلّم).\n• نتيجة الطالب تصل إلى جهازه فقط وتُعرض في نافذة واضحة بالدرجة وتفاصيل كل سؤال.\n• الاختبارات المجدولة تتحول إلى «نشط» تلقائياً عند انطلاقها.\n\nExam fixes: per-student shuffling on send-to-all with a unified timer, live progress with student names, results delivered only to the graded student in a clear score modal, scheduled tests becoming active on launch. Teacher-set student names are now locked and persist across tutor restarts.",
+  "pub_date": "2026-12-15T13:22:51.311Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcWkxNDZwVTBoaEpQRVEzMlVZVVhQUStuRTVwOHdEQVNkaU4xZ3NMbnhocERXdFFXd0duSTllMjc3UVRWOWNIZUVTTXI3MmhXR3o0bmpENlhLeHBVd2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDU3Mjk0CWZpbGU6TFNTIFN0dWRlbnRfMS4wLjIxX3g2NC1zZXR1cC5leGUKTldGeDVMajA4QzhINGtVcHU3bTRqUlFhR1Y4UHRJUXhoSW84M2lUNWQ3MVhWYWFRQVJKUEsybjNoVlF3OGl3cHpuTkFkVFNSRjJhQXdIL0wvSWtPQlE9PQo=",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.21/LSS.Student_1.0.21_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXNzUnNENlNicTNhVTNMTzJSL0JlVEN5ZmV0aEZuOGtKVlZ0QnRaR3N0UFVpLzlzYzV5REtWV0VmNFZZODBMOHdPeldueHBRdzcrSWJrZDEvN1ZlbFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQwMzczCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjIyX3g2NC1zZXR1cC5leGUKbEdObS94T1ZDbWpsT01SUVpDWHdoM3cvZ1hhUzl0UWVzWVMzWFk4RUZEazRISm90L1RSRHltVWZKVTl5YTRScmVwcnV3d3ZJZDRyQVdmRTVOLy9CQWc9PQo=",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.22/LSS.Student_1.0.22_x64-setup.exe"
     }
   }
 }
