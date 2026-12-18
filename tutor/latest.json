@@ -1,11 +1,11 @@
 {
-  "version": "1.0.24",
-  "notes": "LSS 1.0.24 — سرعة البث واستقرار النواة / Broadcast speed + core stability\n\n• بث شاشة المعلم: حلقة إرسال بموعد ثابت (period = max(interval, work)) مع فاصل افتراضي 250 مللي ثانية، لتقليل تأخر وصول الإطار إلى الطالب.\n• استقرار النواة: استبدال مسارات الانهيار (unwrap/expect) في شبكة الطالب/المعلم والتحكم عن بُعد والالتقاط والتحكم بالأجهزة وتراسل الفني بمعالجة أخطاء رشيق بدل إيقاف العملية.\n• قاعدة البيانات: تحصين الاستعلامات والترحيلات والفهارس ومعالجة الأخطاء التخزينية دون إسقاط التطبيق.\n• shared: تعزيز التحقق من المدخلات وتطهير XSS وتوقيع HMAC وإطارات التبادل والتقييم والتحديث والرسائل الفنية والحدود والسجلات وأدوات الشبكة.\n• اختبارات: اختبارات Rust جديدة لإيقاع البث والثبات، واختبار استقرار للنواة في shared — كلها خضراء (shared 240، tutor 13).\n\n• Teacher broadcast: deadline-paced send loop (period = max(interval, work)) with a 250ms default interval to cut frame latency to students.\n• Core stability: replaced risky panic (unwrap/expect) paths in student/tutor networking, remote input, capture, app control, and the technician relay with graceful error handling; hardened DB queries/migrations/indexes against storage errors without crashing.\n• shared: hardened input validation, XSS sanitization, HMAC signatures, frame buffers/sync/hash, grading, updater, tech relay, rate limiting, logging, and network utils.\n• Tests: new Rust cadence/pacing tests and a shared core-stability suite — all green (shared 240, tutor 13).",
-  "pub_date": "2026-12-16T18:19:48Z",
+  "version": "1.0.25",
+  "notes": "LSS 1.0.25 — تصميم إعدادات بأسلوب تطبيق كلود، تحسينات ثبات الفصول، وتعديل الاسم/الفصل / Claude-style settings panel, class stability, and name/class edit fixes.",
+  "pub_date": "2026-12-18T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcW5XTjBvQXhma3BTUVlGQVNBYU9BL2RXdC9sT1VrZ2NUL0FybnVTL1RZSnRXQjF4WFhYNVpsUXhsdXhyWUZPYjZoYVh5RDJyT3ZQV1VBNVZyaDQraWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDQyODgxCWZpbGU6TFNTIFR1dG9yXzEuMC4yNF94NjQtc2V0dXAuZXhlCjQzNFBoTkErTXMwTlBqRVAyak91YXBXY3YzWlZDZkV0dnBISVhobjFkaG9qNVlwRHNaY1p4ZVcxdTJDRDRVQmpZTCt3QnBuY3hvZUg3U1o4bjFISUJBPT0K",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.24/LSS.Tutor_1.0.24_x64-setup.exe"
+      "signature": "",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.25/LSS.Tutor_1.0.25_x64-setup.exe"
     }
   }
 }
