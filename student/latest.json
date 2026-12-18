@@ -1,11 +1,11 @@
 {
-  "version": "1.0.24",
-  "notes": "LSS 1.0.24 — سرعة البث واستقرار النواة / Broadcast speed + core stability\n\n• بث شاشة المعلم: حلقة إرسال بموعد ثابت (period = max(interval, work)) مع فاصل افتراضي 250 مللي ثانية، لتقليل تأخر وصول الإطار إلى الطالب.\n• استقرار النواة: استبدال مسارات الانهيار (unwrap/expect) في شبكة الطالب/المعلم والتحكم عن بُعد والالتقاط والتحكم بالأجهزة وتراسل الفني بمعالجة أخطاء رشيق بدل إيقاف العملية.\n• قاعدة البيانات: تحصين الاستعلامات والترحيلات والفهارس ومعالجة الأخطاء التخزينية دون إسقاط التطبيق.\n• shared: تعزيز التحقق من المدخلات وتطهير XSS وتوقيع HMAC وإطارات التبادل والتقييم والتحديث والرسائل الفنية والحدود والسجلات وأدوات الشبكة.\n• اختبارات: اختبارات Rust جديدة لإيقاع البث والثبات، واختبار استقرار للنواة في shared — كلها خضراء (shared 240، tutor 13).\n\n• Teacher broadcast: deadline-paced send loop (period = max(interval, work)) with a 250ms default interval to cut frame latency to students.\n• Core stability: replaced risky panic (unwrap/expect) paths in student/tutor networking, remote input, capture, app control, and the technician relay with graceful error handling; hardened DB queries/migrations/indexes against storage errors without crashing.\n• shared: hardened input validation, XSS sanitization, HMAC signatures, frame buffers/sync/hash, grading, updater, tech relay, rate limiting, logging, and network utils.\n• Tests: new Rust cadence/pacing tests and a shared core-stability suite — all green (shared 240, tutor 13).",
-  "pub_date": "2026-12-16T18:19:48Z",
+  "version": "1.0.25",
+  "notes": "LSS 1.0.25 — تحسينات ثبات الفصول، وتعديل الاسم/الفصل / Class stability and name/class edit fixes.",
+  "pub_date": "2026-12-18T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXVJV0tVZTY2M2tud2tsK1k2QWU1eHRDWWtLVXhVTFVwQkR2clh6c2drak95czVBRC96V2d5V1NmVXpzWkd6UWh3aDVkRkY3QjczZzlKbjlBdE1wNXdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDQzMjY0CWZpbGU6TFNTIFN0dWRlbnRfMS4wLjI0X3g2NC1zZXR1cC5leGUKR2ZPb3lJd3NwV05SSkJGZXRTWDlycUswOEFmdFpINHJyak9SVkZzdXcxNXlpYzJBbW9KbXptZE9URjF2RU1TaVROTlV4dWF0ek05NEltSDhnU2dJQUE9PQo=",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.24/LSS.Student_1.0.24_x64-setup.exe"
+      "signature": "",
+      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.25/LSS.Student_1.0.25_x64-setup.exe"
     }
   }
 }
