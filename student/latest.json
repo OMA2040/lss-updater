@@ -1,11 +1,11 @@
 {
-  "version": "1.0.25",
-  "notes": "LSS 1.0.25 — تحسينات ثبات الفصول، وتعديل الاسم/الفصل / Class stability and name/class edit fixes.",
-  "pub_date": "2026-12-18T00:00:00Z",
-  "platforms": {
-    "windows-x86_64": {
-      "signature": "",
-      "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.25/LSS.Student_1.0.25_x64-setup.exe"
-    }
-  }
+    "version":  "1.0.26",
+    "notes":  "LSS 1.0.26: feedback email fixes, translation placeholder fixes, and stability improvements.",
+    "pub_date":  "2026-12-19T14:03:15Z",
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXZ4aFdCOStRYktTMS8rS0xKaFkyRU51SGQ3dkZ6NTRKRVlIaXJZOU5peVlRYm9YL0VaV1Iza3p1V1NrNklvaTgvUlVUcEtVajhsRkcrZ09Gc21ZUWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njg4OTYwCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjI2X3g2NC1zZXR1cC5leGUKUlp5bkdyUjRWMm05ZmcwRFROMFJ4SGtpenU3V2xmQ3lheWREWUFvZWJnQTVuUGxFYnltMmRQNkxWTmVGbGgwSDlnVG5HTjZVSi94Sjlyamd5dnJGREE9PQo=",
+                                             "url":  "https://github.com/OMA2040/lss-updater/releases/download/v1.0.26/LSS.Student_1.0.26_x64-setup.exe"
+                                         }
+                  }
 }
