@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.26",
-    "notes":  "LSS 1.0.26: feedback email fixes, translation placeholder fixes, and stability improvements.",
-    "pub_date":  "2026-12-19T14:03:15Z",
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXNTaW5KQ0JlL1k1d1Z3TTFtQzJnTVZyRGVvZU1hQVpPRGQ5L3liOUtwamRVMDNtMlEvZGF3SEJvbjNsZmxzQzVOeWZsZFVhOXpwaC9FWkxFQzN4dHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njg4NTMyCWZpbGU6TFNTIFR1dG9yXzEuMC4yNl94NjQtc2V0dXAuZXhlCm4zTjRQWlZVN3hFcFNELzVHdFg1eEppblpzNXRVMkZUU0dzem80L3hjUDdFakgxNlFkcXNMSHpkaEpNeTR2bVNIKzVzbGRhTlE5ZVR3bFkvd0VnZUJnPT0K",
-                                             "url":  "https://github.com/OMA2040/lss-updater/releases/download/v1.0.26/LSS.Tutor_1.0.26_x64-setup.exe"
-                                         }
-                  }
+    "version": "1.0.27",
+    "notes": "LSS 1.0.27: تلميذ terminology, Tutor light/RTL fixes, UTF-8 guard, and signed installers.",
+    "pub_date": "2026-12-20T20:54:59Z",
+    "platforms": {
+        "windows-x86_64": {
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXBmNXZwV2hqN0NUQnRTOThEOEJDcGF6eCs1akEydlEydWcwd042QmREcVMwSGdwSSt0WDE2OTFEQ1d0TkpjOU1FdmprSWpaWXlLT2N5R29ucEk2MlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODAwMDM1CWZpbGU6TFNTIFR1dG9yXzEuMC4yN194NjQtc2V0dXAuZXhlCnJsSVFXN05seXhlcCs1SDNRaE1oT1cwQnNGdjZSNmdsVU03OTdITC9KME1oTUQzYmJmeWNCZ2lWQ21UUWUxbWZ0dXVLclIxSzVVRjd4YWlzSUVkbUFRPT0K",
+            "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.27/LSS.Tutor_1.0.27_x64-setup.exe"
+        }
+    }
 }
