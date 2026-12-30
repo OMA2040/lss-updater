@@ -326,16 +326,30 @@
         });
         if (!res.ok) throw new Error(String(res.status));
         const all = await res.json();
-        const latest = all.find((r) => !r.draft) || null;
-        DOWNLOADS = [];
-        let total = 0;
-        if (latest) {
-          for (const a of latest.assets) {
-            total += a.download_count;
-            DOWNLOADS.push({ name: a.name, size: a.size, count: a.download_count });
+        const published = all.filter((r) => !r.draft);
+        const groupLabel = (name) => {
+          if (/\.apk$/i.test(name)) return "LSS Teacher (Android APK)";
+          if (/updater/i.test(name)) return "LSS Updater (Windows)";
+          if (/student/i.test(name)) return "LSS Student (Windows)";
+          if (/tutor/i.test(name)) return "LSS Tutor (Windows)";
+          return name;
+        };
+        const order = ["LSS Tutor (Windows)", "LSS Student (Windows)", "LSS Teacher (Android APK)", "LSS Updater (Windows)"];
+        const byGroup = new Map();
+        for (const rel of published) {
+          for (const a of (rel.assets || [])) {
+            const label = groupLabel(a.name);
+            const item = byGroup.get(label) || { name: label, size: a.size || 0, count: 0 };
+            item.count += a.download_count || 0;
+            byGroup.set(label, item);
           }
         }
-        document.getElementById("downloadTag").textContent = latest ? latest.tag_name : "—";
+        DOWNLOADS = Array.from(byGroup.values()).sort((x, y) => {
+          const ix = order.indexOf(x.name), iy = order.indexOf(y.name);
+          return (ix === -1 ? 99 : ix) - (iy === -1 ? 99 : iy);
+        });
+        const total = DOWNLOADS.reduce((sum, x) => sum + x.count, 0);
+        document.getElementById("downloadTag").textContent = published.length ? "جميع الإصدارات" : "—";
         const rows = DOWNLOADS.map((a) => `
               <div class="activity-row">
                 <span class="date">${a.name} <span style="color:#6b7280">(${(a.size / 1048576).toFixed(1)} MB)</span></span>

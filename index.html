@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LSS — نظام الإشراف على التعلّم</title>
-  <meta name="description" content="نظام LSS لإدارة الفصول والمختبرات الدراسية: مراقبة وبث شاشة واختبارات وتثبيت عن بُعد. تنزيل تطبيقَي المعلم والتلميذ لنظام Windows.">
+  <meta name="description" content="نظام LSS لإدارة الفصول والمختبرات الدراسية: مراقبة وبث شاشة واختبارات وتثبيت عن بُعد. تنزيل تطبيقَي المعلم والتلميذ لنظام Windows وتطبيق المعلم المساعد لنظام أندرويد (APK).">
   <link rel="icon" href="assets/tutor-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,6 +156,69 @@
       html { scroll-behavior: auto; }
       .hero > *, .hero-icons img { animation: none; }
     }
+
+    /* Android teacher companion app panel */
+    .android-panel {
+      --accent: var(--tutor); --accent-dark: var(--tutor-dark);
+      margin-top: 32px; scroll-margin-top: 84px;
+      background: linear-gradient(135deg, #f0fdf7 0%, var(--surface) 65%);
+      border: 1px solid #cdeede; border-radius: var(--radius); padding: 32px 30px;
+      box-shadow: 0 10px 30px rgba(5, 150, 105, 0.06);
+    }
+    .android-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .android-info { flex: 1 1 520px; min-width: 0; }
+    .android-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .android-icon {
+      width: 60px; height: 60px; border-radius: 16px; flex: 0 0 auto;
+      background: #e7f8f1; color: var(--tutor); border: 1px solid #c7f0de;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .android-title-wrap h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin: 0; letter-spacing: 0; }
+    .android-title-wrap .sub { font-size: 0.88rem; color: var(--tutor-dark); font-weight: 600; }
+    .android-badge {
+      background: rgba(5, 150, 105, 0.1); color: var(--tutor-dark);
+      padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .android-panel .desc { color: var(--muted); font-size: 0.94rem; margin: 0 0 14px; max-width: 700px; line-height: 1.85; }
+    .android-features { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; }
+    .android-features li { font-size: 0.88rem; color: #374151; }
+    .android-features li::before { content: "\2713 "; color: var(--tutor); font-weight: 800; }
+    .android-cta {
+      flex: 0 0 auto; min-width: 236px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+      box-shadow: 0 4px 14px rgba(23, 23, 23, 0.04);
+    }
+    .android-cta .version {
+      background: rgba(5, 150, 105, 0.1); color: var(--tutor-dark);
+      padding: 2px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+    .android-btn {
+      background: var(--tutor); color: #fff; width: 100%; padding: 0.75rem 1.5rem; font-size: 1.05rem;
+    }
+    .android-btn:hover { background: var(--tutor-dark); }
+    .android-btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+    .android-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+    .android-steps { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #c7f0de; }
+    .android-steps h4 { font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; margin: 0 0 14px; color: var(--ink); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: #374151; line-height: 1.8; }
+    .step-num {
+      flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; margin-top: 3px;
+      background: var(--tutor); color: #fff; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .android-note {
+      margin-top: 16px; font-size: 0.82rem; color: #4b5563;
+      background: rgba(255, 255, 255, 0.8); border: 1px solid #e3f3ec; border-radius: 12px; padding: 10px 14px;
+    }
+    @media (max-width: 900px) {
+      .android-panel { padding: 24px 20px; }
+      .android-main { flex-direction: column; align-items: stretch; }
+      .android-info { flex-basis: auto; }
+      .android-cta { width: 100%; min-width: 0; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -193,6 +256,7 @@
         <a class="btn btn-primary" href="#downloads">تنزيل المثبّت</a>
         <a class="btn btn-ghost" href="#tutor">Tutor للمعلّم</a>
         <a class="btn btn-ghost" href="#student">Student للتلميذ</a>
+        <a class="btn btn-ghost" href="#android-teacher">APK للأندرويد</a>
       </div>
       <p class="micro">يعمل على <span dir="ltr">Windows x64</span> · التحديثات تصل تلقائيًا بعد التثبيت</p>
     </div>
@@ -288,6 +352,60 @@
               <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.27/LSS.Updater_1.0.27_x64-setup.exe" class="btn btn-download">تنزيل الفاحص</a>
             </div>
           </article>
+        </div>
+              <div class="android-panel" id="android-teacher">
+          <div class="android-main">
+            <div class="android-info">
+              <div class="android-head">
+                <span class="android-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                    <path d="M10.5 18.5h3"/>
+                    <rect x="8.5" y="5.5" width="7" height="5" rx="1"/>
+                    <path d="M8.5 13h3M8.5 15.5h5"/>
+                  </svg>
+                </span>
+                <div class="android-title-wrap">
+                  <h3>تطبيق المعلّم للأندرويد</h3>
+                  <div class="sub" dir="ltr">LSS Teacher · Android APK</div>
+                </div>
+                <span class="android-badge">مساعد المعلّم على الهاتف</span>
+              </div>
+              <p class="desc">تابع فصلك أثناء تجوالك في المختبر: يتصل هذا التطبيق بجهاز المعلّم (<span dir="ltr">LSS Tutor</span> على الكمبيوتر) عبر نفس شبكة Wi‑Fi لمراقبة حالة أجهزة التلاميذ ومشاهدة شاشاتها وإرسال أوامر الإشراف من هاتفك.</p>
+              <ul class="android-features">
+                <li>كشف تلقائي لجهاز المعلّم على الشبكة</li>
+                <li>مشاهدة شاشات التلاميذ مباشرة</li>
+                <li>قفل الشاشة والرسائل والتنبيهات</li>
+                <li>زر إظهار/إخفاء كلمة التقني</li>
+              </ul>
+            </div>
+            <div class="android-cta">
+              <span class="version" dir="ltr">v1.0.28</span>
+              <a href="https://github.com/OMA2040/lss-updater/releases/download/v1.0.28/LSS.Teacher_1.0.28.apk" class="btn android-btn" aria-label="تنزيل تطبيق المعلم للأندرويد APK الإصدار 1.0.28">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M12 15l-4-4M12 15l4-4M5 19h14"/></svg>
+                تنزيل APK
+              </a>
+              <span class="android-meta">الحجم <span dir="ltr">3.1 MB</span> · يعمل على <span dir="ltr">Android 6.0</span> أو أحدث<br>يتطلب وجود <span dir="ltr">LSS Tutor</span> على الكمبيوتر</span>
+            </div>
+          </div>
+          <div class="android-steps">
+            <h4>خطوات التثبيت على الهاتف</h4>
+            <div class="steps-grid">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <span>نزّل الملف وافتحه على هاتفك من شريط الإشعارات أو تطبيق «الملفات» بصيغة <bdi dir="ltr">.apk</bdi>.</span>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <span>إن طلب الهاتف ذلك، فعّل «السماح من هذا المصدر / تثبيت تطبيقات غير معروفة» للمتصفح ثم اضغط «تثبيت».</span>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <span>افتح <span dir="ltr">LSS Teacher</span> على نفس شبكة Wi‑Fi للمختبر واضغط «اكتشاف» أو أدخل عنوان جهاز المعلّم والمنفذ <bdi dir="ltr">21934</bdi> وكلمة مرور التقني.</span>
+              </div>
+            </div>
+            <p class="android-note"><strong>ملاحظة مهمة:</strong> إذا كانت مثبّتة لديك نسخة تجريبية سابقة من التطبيق، احذفها من الهاتف أولاً قبل تثبيت هذه النسخة لاختلاف مفتاح التوقيع. أما الإصدارات القادمة المنشورة هنا فستُوقَّع بنفس هذا المفتاح وستُثبَّت كتحديث مباشر فوقها دون حذفها.</p>
+          </div>
         </div>
       </div>
     </section>
