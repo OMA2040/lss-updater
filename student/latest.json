@@ -1,11 +1,11 @@
 {
-    "version": "1.0.27",
-    "notes": "LSS 1.0.27: تلميذ terminology, Tutor light/RTL fixes, UTF-8 guard, and signed installers.",
-    "pub_date": "2026-12-20T20:54:59Z",
+    "version": "1.0.28",
+    "notes": "LSS 1.0.28: إصدار موحّد لكل التطبيقات — زر إظهار/إخفاء كلمة مرور التقني، وإقلاع المعلّم مخفياً حسب الإعداد، وحزم موقّعة لكل المنصات.",
+    "pub_date": "2026-12-30T21:17:14Z",
     "platforms": {
         "windows-x86_64": {
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcXZ0UG1tRVRXRFNzYWZOQzFFVjI3a3JLVEZKeHFZbWlrSFRqUThFM3AvWEpyWmhtSGZMZmRLZmcyUmR3L25ZZVBJSjlJUFpuM0FmeTBxaHdoTEYrWHc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Nzk5ODYxCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjI3X3g2NC1zZXR1cC5leGUKOVZ3YmxNdElmd0RNWHUycHdKNjJwdkY2WmRsdGNiOW8wQXpzaGxLQktPV1FpRkVJVjl3c0x1cEt5OW1ESlJTb2ZIR2llMklhQ2p4bHNVRE5zdGQ3Q3c9PQo=",
-            "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.27/LSS.Student_1.0.27_x64-setup.exe"
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSN2x1R2pZNGdZcW5xRTR0YXorL0o3QS9xTWM3ZnlKQkJ3dU0wSkFidEZaWWZqcW0zZFpGS2Y0LzVySk9xcnh0ZFJuRUgvVVRId0Zvcy9nVlBVNy8zWHEraHlHbEZHbmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY1MTUyCWZpbGU6TFNTIFN0dWRlbnRfMS4wLjI4X3g2NC1zZXR1cC5leGUKUGlteHhGRmVyUWZWbW1aOWM1R0huWDNkN0VUdC9GelF3UUNDanplU0I1dFEyV3FqZ3Z0djhKSWtxZ3B1em1vQ0ErdDBKNEtlUnQ3QmJ3ZHdYV2s4QkE9PQo=",
+            "url": "https://github.com/OMA2040/lss-updater/releases/download/v1.0.28/LSS.Student_1.0.28_x64-setup.exe"
         }
     }
 }
